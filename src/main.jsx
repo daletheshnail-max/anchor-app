@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import App, { CRISIS, CrisisFallback, ErrorBoundary } from './app.jsx';
+import { appBootFromHash } from './route.js';
 import './index.css';
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
@@ -12,11 +13,7 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
 }
 
 function pathOf() {
-  const raw = (location.hash || '#/').replace(/^#/, '');
-  const q = raw.indexOf('?');
-  const path = (q === -1 ? raw : raw.slice(0, q)) || '/';
-  const query = q === -1 ? '' : raw.slice(q + 1);
-  return { path: path.startsWith('/') ? path : '/' + path, query };
+  return appBootFromHash(location.hash);
 }
 
 function Shell() {
@@ -30,7 +27,7 @@ function Shell() {
   if (loc.path === '/terms') return <Terms />;
   if (loc.path === '/privacy') return <Privacy />;
   if (loc.path === '/support') return <Support />;
-  if (loc.path === '/app') return <App bootSOS={/(^|&)sos=1(&|$)/.test(loc.query)} />;
+  if (loc.path === '/app') return <App bootSOS={loc.bootSOS} />;
   return <Landing />;
 }
 

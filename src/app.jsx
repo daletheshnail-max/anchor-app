@@ -6,7 +6,7 @@ import React, { useState, useEffect, useReducer, useRef, useCallback, createCont
    Designed to plug into an external "Agent OS" via window.WellnessOS.
    ============================================================ */
 
-const STORE_KEY = 'anchorOS.v1';
+export const STORE_KEY = 'anchorOS.v1';
 const todayISO = () => new Date().toISOString();
 const dayMs = 86400000;
 const daysBetween = (a, b) => Math.floor((new Date(b) - new Date(a)) / dayMs);
@@ -9861,5 +9861,5 @@ function App({ bootSOS = false }) {
   );
 }
 
-export { ErrorBoundary, CrisisFallback };
+export { ErrorBoundary, CrisisFallback, GroundingTechnique, loadState, reducer, freshState };
 export default App;
